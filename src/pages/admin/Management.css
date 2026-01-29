@@ -1,0 +1,330 @@
+.management-page {
+    animation: fadeIn var(--transition);
+}
+
+.management-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.search-input {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1rem;
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    min-width: 280px;
+    transition: all var(--transition);
+}
+
+.search-input:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.search-input svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.search-input input {
+    border: none;
+    background: transparent;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+.filter-select {
+    min-width: 160px;
+}
+
+.toolbar-stats {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stat-item {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.stat-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.table-wrapper {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* User Cell */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.user-avatar.student {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.user-email {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+/* Semester Badges */
+.semester-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.semester-badge {
+    padding: 0.25rem 0.625rem;
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+}
+
+.semester-badge.single {
+    background: rgba(201, 162, 39, 0.15);
+    color: var(--accent-dark);
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    text-transform: capitalize;
+}
+
+.status-badge.active {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.status-badge.inactive {
+    background: var(--gray-100);
+    color: var(--text-muted);
+}
+
+/* Status Toggle */
+.status-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    background: none;
+    cursor: pointer;
+    text-transform: capitalize;
+    font-size: 0.8125rem;
+}
+
+.status-toggle.active {
+    color: var(--success);
+}
+
+.status-toggle.inactive {
+    color: var(--text-muted);
+}
+
+/* Attendance Bar */
+.attendance-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.attendance-bar {
+    width: 80px;
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.attendance-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+}
+
+.attendance-fill.good {
+    background: var(--success);
+}
+
+.attendance-fill.warning {
+    background: var(--warning);
+}
+
+.attendance-fill.danger {
+    background: var(--danger);
+}
+
+.attendance-value {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 36px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius);
+    background: var(--gray-100);
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.action-btn.edit:hover {
+    background: var(--info-light);
+    color: var(--info);
+}
+
+.action-btn.delete:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+/* Modal Form */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Semester Selection */
+.semester-select {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.semester-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+}
+
+.semester-label .hint {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.semester-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.semester-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.semester-checkbox:hover {
+    background: var(--gray-100);
+}
+
+.semester-checkbox input:checked+span {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.semester-checkbox input {
+    accent-color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .management-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-filter {
+        flex-direction: column;
+    }
+
+    .search-input {
+        min-width: 100%;
+    }
+
+    .toolbar-stats {
+        justify-content: center;
+    }
+
+    .semester-checkboxes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

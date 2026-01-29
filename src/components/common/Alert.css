@@ -1,0 +1,85 @@
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    animation: slideInUp var(--transition);
+}
+
+.alert-success {
+    background: var(--success-light);
+    border: 1px solid var(--success);
+}
+
+.alert-success .alert-icon {
+    color: var(--success);
+}
+
+.alert-error {
+    background: var(--danger-light);
+    border: 1px solid var(--danger);
+}
+
+.alert-error .alert-icon {
+    color: var(--danger);
+}
+
+.alert-warning {
+    background: var(--warning-light);
+    border: 1px solid var(--warning);
+}
+
+.alert-warning .alert-icon {
+    color: var(--warning);
+}
+
+.alert-info {
+    background: var(--info-light);
+    border: 1px solid var(--info);
+}
+
+.alert-info .alert-icon {
+    color: var(--info);
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem;
+}
+
+.alert-message {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.alert-dismiss {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.alert-dismiss:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}

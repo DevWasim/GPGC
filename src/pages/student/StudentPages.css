@@ -1,0 +1,626 @@
+.student-page {
+    animation: fadeIn var(--transition);
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 1.25rem;
+}
+
+/* Tests Page */
+.tests-container,
+.homework-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.tests-grid,
+.homework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.test-card,
+.homework-card {
+    padding: 1.5rem !important;
+}
+
+.test-header,
+.hw-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.test-type {
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.test-type.quiz {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--info);
+}
+
+.test-type.midterm {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.test-type.final {
+    background: rgba(114, 47, 55, 0.1);
+    color: var(--secondary);
+}
+
+.test-marks {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.test-title,
+.hw-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem;
+}
+
+.test-subject,
+.hw-subject {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0 0 1rem;
+}
+
+.test-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.test-completed {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--success);
+}
+
+.test-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.result-marks {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.result-marks .obtained {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.result-marks .divider {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.result-marks .total {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.result-grade,
+.grade-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.grade-A {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.grade-B {
+    background: var(--info-light);
+    color: var(--info);
+}
+
+.grade-C {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+.grade-F {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+/* Test Modal */
+.test-confirm {
+    text-align: center;
+    padding: 1rem;
+}
+
+.test-confirm h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.test-confirm p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.test-rules {
+    text-align: left;
+    background: var(--gray-50);
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+.test-rules p {
+    margin: 0.25rem 0;
+    font-size: 0.875rem;
+}
+
+/* Homework Page */
+.hw-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hw-icon.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.hw-icon.success {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.hw-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.hw-status.pending {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+.hw-status.submitted {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.hw-due {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.hw-submitted-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.submitted-date {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.submit-note {
+    background: var(--info-light);
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+.submit-note p {
+    font-size: 0.8125rem;
+    color: var(--info);
+    margin: 0.25rem 0;
+}
+
+/* Results Page */
+.results-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem !important;
+}
+
+.summary-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-icon.total {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.summary-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.summary-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.results-table-card {
+    padding: 0 !important;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.table-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Attendance Page */
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.att-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem !important;
+    position: relative;
+}
+
+.att-summary-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.att-summary-card.primary .att-summary-icon {
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+}
+
+.att-summary-card.success .att-summary-icon {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.att-summary-card.danger .att-summary-icon {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.att-summary-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.att-summary-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.att-summary-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.trend-icon {
+    position: absolute;
+    right: 1.5rem;
+}
+
+.trend-icon.up {
+    color: var(--success);
+}
+
+.trend-icon.down {
+    color: var(--danger);
+}
+
+/* Calendar */
+.calendar-card {
+    padding: 1.5rem !important;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.calendar-header h3 {
+    margin: 0;
+}
+
+.calendar-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-dot.present {
+    background: var(--success);
+}
+
+.legend-dot.absent {
+    background: var(--danger);
+}
+
+.legend-dot.weekend {
+    background: var(--gray-300);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.calendar-day.present {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.calendar-day.absent {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.day-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Chat Page */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    height: calc(100vh - 200px);
+    min-height: 500px;
+}
+
+.teacher-list-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.list-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.list-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.teacher-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.teacher-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.teacher-item:hover {
+    background: var(--gray-50);
+}
+
+.teacher-item.active {
+    background: rgba(30, 58, 95, 0.1);
+}
+
+.teacher-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.teacher-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.teacher-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.teacher-dept {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.no-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.no-chat h3 {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.no-chat p {
+    margin: 0;
+}
+
+@media (max-width: 992px) {
+
+    .results-summary,
+    .attendance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .teacher-list-card {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .tests-grid,
+    .homework-grid {
+        grid-template-columns: 1fr;
+    }
+}
