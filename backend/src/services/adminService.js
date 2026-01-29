@@ -102,10 +102,43 @@ class AdminService {
         }
 
         if (user.role === 'teacher' && user.teacherProfile) {
-            const assignedSemestersCount = await TeacherSemester.count({
-                where: { teacher_id: user.teacherProfile.id }
-            });
+            const teacherId = user.teacherProfile.id;
+            const [
+                assignedSemestersCount,
+                createdTestsCount,
+                createdHomeworksCount,
+                markedAttendanceCount
+            ] = await Promise.all([
+                TeacherSemester.count({ where: { teacher_id: teacherId } }),
+                sequelize.models.Test.count({ where: { created_by: teacherId } }),
+                sequelize.models.Homework.count({ where: { created_by: teacherId } }),
+                Attendance.count({ where: { marked_by: teacherId } })
+            ]);
+
             user.teacherProfile.setDataValue('assignedSemestersCount', assignedSemestersCount);
+            user.teacherProfile.setDataValue('createdTestsCount', createdTestsCount);
+            user.teacherProfile.setDataValue('createdHomeworksCount', createdHomeworksCount);
+            user.teacherProfile.setDataValue('markedAttendanceCount', markedAttendanceCount);
+        } else if (user.role === 'student' && user.studentProfile) {
+            const studentId = user.studentProfile.id;
+
+            // Fetch summaries
+            const [attendanceStats, results] = await Promise.all([
+                Attendance.findAll({
+                    where: { student_id: studentId },
+                    attributes: ['status', [sequelize.fn('COUNT', sequelize.col('id')), 'count']],
+                    group: ['status']
+                }),
+                sequelize.models.Result.findAll({
+                    where: { student_id: studentId },
+                    limit: 10,
+                    order: [['created_at', 'DESC']],
+                    include: [{ model: Semester, as: 'semester', attributes: ['name'] }]
+                })
+            ]);
+
+            user.studentProfile.setDataValue('attendanceStats', attendanceStats);
+            user.studentProfile.setDataValue('recentResults', results);
         }
 
         return user;
