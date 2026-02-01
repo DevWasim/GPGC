@@ -1,0 +1,212 @@
+.student-dashboard {
+    animation: fadeIn var(--transition);
+}
+
+.semester-info {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.semester-badge,
+.program-badge {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.semester-badge {
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+}
+
+.program-badge {
+    background: rgba(201, 162, 39, 0.1);
+    color: var(--accent-dark);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.chart-container {
+    padding-top: 1rem;
+}
+
+/* Upcoming List */
+.upcoming-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.upcoming-item:last-child {
+    border-bottom: none;
+}
+
+.upcoming-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upcoming-icon.test {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.upcoming-icon.homework {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.upcoming-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.upcoming-title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.upcoming-due {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* Results List */
+.results-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-subject {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.result-type {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.result-score {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.score {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.grade {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.grade-A {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.grade-B {
+    background: var(--info-light);
+    color: var(--info);
+}
+
+.grade-C {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.action-item:hover {
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.action-item span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .semester-info {
+        flex-direction: column;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}

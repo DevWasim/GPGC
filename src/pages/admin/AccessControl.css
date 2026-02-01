@@ -1,0 +1,226 @@
+.access-page {
+    animation: fadeIn var(--transition);
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.access-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(30, 58, 95, 0.1);
+    color: var(--primary);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.access-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.access-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.5rem;
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.access-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.access-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+.access-tab .count {
+    padding: 0.25rem 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+}
+
+.access-tab:not(.active) .count {
+    background: var(--gray-100);
+}
+
+.access-card {
+    padding: 0 !important;
+}
+
+.access-toolbar {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.access-toolbar .search-input {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1rem;
+    background: var(--gray-50);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+}
+
+.access-toolbar .search-input:focus-within {
+    background: var(--white);
+    border-color: var(--primary);
+}
+
+.access-toolbar .search-input svg {
+    color: var(--text-muted);
+}
+
+.access-toolbar .search-input input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+}
+
+.access-toolbar .filter-select {
+    min-width: 180px;
+}
+
+.access-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.access-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background var(--transition);
+}
+
+.access-item:hover {
+    background: var(--gray-50);
+}
+
+.access-item:last-child {
+    border-bottom: none;
+}
+
+.access-user {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-width: 240px;
+}
+
+.access-semesters {
+    display: flex;
+    gap: 0.375rem;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.semester-access {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.375rem 0.625rem;
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all var(--transition);
+}
+
+.semester-access:hover {
+    background: var(--gray-200);
+}
+
+.semester-access.active {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+
+.semester-access svg {
+    width: 12px;
+    height: 12px;
+}
+
+.student-semester {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.semester-label {
+    padding: 0.5rem 1rem;
+    background: rgba(201, 162, 39, 0.15);
+    color: var(--accent-dark);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.access-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    background: none;
+    color: var(--text-muted);
+    transition: color var(--transition);
+}
+
+.access-toggle.active {
+    color: var(--success);
+}
+
+.access-toggle:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 992px) {
+    .access-semesters {
+        display: none;
+    }
+
+    .access-user {
+        flex: 1;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .access-tabs {
+        flex-direction: column;
+    }
+
+    .access-toolbar {
+        flex-direction: column;
+    }
+}
